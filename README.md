@@ -31,6 +31,6 @@ make clean latexpdf
 Sphinx 自动构建
 
 ```shell
-sphinx-autobuild source build/html
+sphinx-autobuild --port 8081 source build/html
 ```
 

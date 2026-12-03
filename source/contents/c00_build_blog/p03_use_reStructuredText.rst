@@ -299,6 +299,9 @@ Sphinx 插件列表
   
   - `sphinx_material`: 基于 Material Design 的主题。
   - 安装: ``pip install sphinx_material``
+  
+  - `sphinx-design`:  UI 组件扩展，提供徽章、按钮、卡片、栅格、标签页、折叠面板等组件
+  - 安装：``pip install sphinx-design``
 
 2. **图像处理扩展 (Image Processing)**
 
@@ -368,6 +371,552 @@ Sphinx 插件列表
   - `sphinx.ext.coverage`: 报告代码覆盖率信息。
   - `sphinxcontrib-bibtex`: 用于处理 BibTeX 引用。
   -  安装: `pip install sphinxcontrib-bibtex`
+
+sphinx-design使用
+>>>>>>>>>>>>>>>>>>>>>>>>>
+
+sphinx-design 是 Sphinx 的响应式 UI 组件扩展，提供徽章、按钮、卡片、栅格、标签页、折叠面板等组件，适合替代手写 HTML/CSS。
+
+安装与启用
+:::::::::::::::::
+
+.. code-block:: bash
+
+  pip install sphinx-design
+
+conf.py
+
+.. code-block::Python
+
+  extensions = [
+      "sphinx_design",
+  ]
+
+如果你用 MyST 写 Markdown，还建议：
+
+.. code-block::python
+
+  extensions = [
+      "myst_parser",
+      "sphinx_design",
+  ]
+  myst_enable_extensions = ["colon_fence"]
+
+常用可选配置：
+
+.. code-block::python
+
+  # 让 FontAwesome 图标走 CDN
+  sd_fontawesome_source = "cdn"
+
+  # 隐藏当前页面标题
+  # rst 文件顶部写：:sd_hide_title:
+
+徽章 Badge
+::::::::::::::::::
+
+适合做状态标签、类型标签。
+
+.. code-block:: rst
+
+  :bdg:`普通`
+  :bdg-primary:`主要`
+  :bdg-info:`信息`
+  :bdg-success:`成功`
+  :bdg-warning:`警告`
+  :bdg-danger:`危险`
+
+  :bdg-primary-line:`主要线框`
+  :bdg-info-line:`信息线框`
+
+:bdg:`普通`
+:bdg-primary:`主要`
+:bdg-info:`信息`
+:bdg-success:`成功`
+:bdg-warning:`警告`
+:bdg-danger:`危险`
+
+:bdg-primary-line:`主要线框`
+:bdg-info-line:`信息线框`
+
+链接徽章：
+
+.. code-block::rst
+
+  :bdg-link-primary:`https://example.com`
+  :bdg-link-info-line:`官方文档 <https://example.com>`
+
+:bdg-link-primary:`https://example.com`
+:bdg-link-info-line:`官方文档 <https://example.com>`
+
+按钮 Button
+::::::::::::::::::::::
+
+按钮本质是链接，分外部链接和内部引用。
+
+.. code-block::rst
+
+  .. button-link:: https://example.com
+    :color: primary
+    :shadow:
+
+    访问官网
+
+.. button-link:: https://example.com
+   :color: primary
+   :shadow:
+
+   访问官网
+
+内部文档跳转：
+
+.. code-block::rst
+
+  .. button-ref:: installation
+    :ref-type: doc
+    :color: info
+    :outline:
+
+    安装说明
+
+.. button-ref:: installation
+   :ref-type: doc
+   :color: info
+   :outline:
+
+   安装说明 
+
+常用参数：
+
+- ``:color:`` ：primary secondary success danger warning info light dark muted
+- ``:outline:`` ：线框按钮
+- ``:shadow:`` ：阴影
+- ``:expand:`` ：占满父容器宽度
+- ``:align:`` ：left right center justify
+- ``:click-parent:`` ：点击父容器也触发
+
+
+卡片 Card
+::::::::::::::::::::
+
+.. code-block:: rst
+
+  .. card:: 卡片标题
+
+   这里是卡片正文。
+
+   可以写普通 rst 内容。
+
+.. card:: 卡片标题
+
+   这里是卡片正文。
+
+   可以写普通 rst 内容。
+
+带头部、主体、底部：
+
+.. code-block:: rst
+
+  .. card::
+
+   卡片标题
+
+   ^^^
+   头部内容
+
+   主体内容
+
+   +++
+   底部内容
+
+.. card::
+
+   卡片标题
+
+   ^^^
+   头部内容
+
+   主体内容
+
+   +++
+   底部内容
+
+
+可点击卡片：
+
+.. code-block:: rst
+
+  .. card:: 点击进入示例
+   :link: https://example.com
+   :link-type: url
+
+   整张卡片都可以点击。
+
+
+.. card:: 点击进入示例
+   :link: https://example.com
+   :link-type: url
+
+   整张卡片都可以点击。
+
+图片卡片：
+
+.. code-block:: rst
+
+  .. card:: 带顶部图片
+   :img-top: images/p00/0.1.png
+
+   卡片内容。
+
+.. card:: 带顶部图片
+   :img-top: images/p00/0.1.png
+
+   卡片内容。
+
+Grid
+::::::::::::::::::::
+
+grid 使用 12 列系统，参数含义是：``.. grid:: xs sm md lg``
+
+.. code-block:: rst
+
+  .. grid:: 1 2 2 3
+   :gutter: 2
+
+   .. grid-item-card:: 模块 A
+
+      内容 A
+
+   .. grid-item-card:: 模块 B
+
+      内容 B
+
+   .. grid-item-card:: 模块 C
+
+      内容 C
+
+例如：
+
+.. grid:: 1 2 2 3
+   :gutter: 2
+
+   .. grid-item-card:: 模块 A
+
+      内容 A
+
+   .. grid-item-card:: 模块 B
+
+      内容 B
+
+   .. grid-item-card:: 模块 C
+
+      内容 C
+
+表示：
+超小屏：1 列
+小屏：2 列
+中屏：2 列
+大屏：3 列
+
+
+控制单个item宽度：
+
+.. code-block:: rst
+
+  .. grid:: 2
+   :gutter: 1
+
+   .. grid-item::
+      :columns: 12 6 6 6
+
+      左侧内容
+
+   .. grid-item::
+      :columns: 12 6 6 6
+
+      右侧内容
+
+.. grid:: 2
+   :gutter: 1
+
+   .. grid-item::
+      :columns: 12 6 6 6
+
+      左侧内容
+
+   .. grid-item::
+      :columns: 12 6 6 6
+
+      右侧内容
+
+标签页 Tabs
+::::::::::::::::::::
+
+.. code-block:: rst
+
+  .. tab-set::
+
+   .. tab-item:: Linux
+
+      Linux 安装说明
+
+   .. tab-item:: macOS
+
+      macOS 安装说明
+
+   .. tab-item:: Windows
+
+      Windows 安装说明
+
+.. tab-set::
+
+   .. tab-item:: Linux
+
+      Linux 安装说明
+
+   .. tab-item:: macOS
+
+      macOS 安装说明
+
+   .. tab-item:: Windows
+
+      Windows 安装说明
+
+同步标签页：
+
+.. code-block:: rst
+
+  .. tab-set::
+   :sync: os
+
+   .. tab-item:: pip
+
+      pip 安装
+
+   .. tab-item:: conda
+
+      conda 安装
+
+.. tab-set::
+
+   :sync: os
+
+   .. tab-item:: pip
+
+      pip 安装
+
+   .. tab-item:: conda
+
+      conda 安装
+
+.. tab-set::
+
+   :sync: os
+
+   .. tab-item:: pip
+
+      pip 示例
+
+   .. tab-item:: conda
+
+      conda 示例
+
+:sync: 相同值的 tab 会联动切换。
+
+折叠面板 Dropdown
+::::::::::::::::::::
+
+.. code-block:: rst
+
+  .. dropdown:: 点击展开详情
+
+   这里是隐藏内容。
+
+.. dropdown:: 点击展开详情
+
+   这里是隐藏内容。
+
+默认展开：
+
+.. code-block:: rst
+
+  .. dropdown:: 默认展开
+   :open:
+
+   内容
+
+.. dropdown:: 默认展开
+   :open:
+
+   内容
+
+带颜色和图标：
+
+.. code-block:: rst
+
+  .. dropdown:: 高级配置
+   :color: info
+   :icon: gear
+
+   配置项说明。
+
+
+.. dropdown:: 高级配置
+   :color: info
+   :icon: gear
+
+   配置项说明。
+
+
+图标 Icon
+::::::::::::::::::::
+
+内置支持多种图标角色。
+
+.. code-block:: rst
+
+  :octicon:`mark-github` | :fa:`github`
+
+:octicon:`mark-github` | :fa:`github`
+
+FontAwesome 如果想自动加载 CSS：
+
+sd_fontawesome_source = "cdn"
+
+自定义默认指令
+::::::::::::::::::::
+
+0.6+ 支持把常用组件封装成自己的指令：
+
+.. code-block:: python
+
+  sd_custom_directives = {
+      "tip-dropdown": {
+          "inherit": "dropdown",
+          "argument": "提示",
+          "options": {
+              "color": "success",
+              "icon": "check",
+          },
+      }
+  }
+
+rst 中就能写：
+
+.. code-block:: rst
+
+  .. tip-dropdown::
+
+    这是一条成功色折叠提示。
+
+实用组合示例
+::::::::::::::::::::
+
+
+一个“功能介绍”区块：
+
+.. code-block:: rst
+
+  .. grid:: 1 2 2 2
+   :gutter: 2
+
+   .. grid-item-card:: 快速开始
+      :link: quickstart
+      :link-type: doc
+      :text-align: center
+
+      五分钟跑通项目
+
+   .. grid-item-card:: API 参考
+      :link: api/index
+      :link-type: doc
+      :text-align: center
+
+      查看完整接口说明
+
+   .. grid-item-card:: 配置说明
+      :link: config
+      :link-type: doc
+      :text-align: center
+
+      了解可用参数
+
+   .. grid-item-card:: 常见问题
+      :link: faq
+      :link-type: doc
+      :text-align: center
+
+      排查使用中的问题
+
+
+.. grid:: 1 2 2 2
+   :gutter: 2
+
+   .. grid-item-card:: 快速开始
+      :link: quickstart
+      :link-type: doc
+      :text-align: center
+
+      五分钟跑通项目
+
+   .. grid-item-card:: API 参考
+      :link: api/index
+      :link-type: doc
+      :text-align: center
+
+      查看完整接口说明
+
+   .. grid-item-card:: 配置说明
+      :link: config
+      :link-type: doc
+      :text-align: center
+
+      了解可用参数
+
+   .. grid-item-card:: 常见问题
+      :link: faq
+      :link-type: doc
+      :text-align: center
+
+      排查使用中的问题
+
+状态标签行：
+
+.. code-block:: rst
+
+  状态：:bdg-success:`稳定` :bdg-info-line:`文档中` :bdg-warning-line:`实验功能`
+
+状态：:bdg-success:`稳定` :bdg-info-line:`文档中` :bdg-warning-line:`实验功能`
+
+自定义css
+::::::::::::::::::::::::::::::::::::::::::::
+
+如果你想少写 CSS，优先这样：
+
+.. code-block:: rst
+
+  :bdg-info-line:`借用元素`
+
+:bdg-info-line:`借用元素`
+
+如果要完全还原浅蓝背景、蓝色文字、圆角胶囊，可以在 static/custom.css 里覆盖：
+
+.. code-block:: css
+
+  .sd-badge {
+      border-radius: 999px;
+      padding: 0.25em 0.65em;
+  }
+
+  .sd-badge.sd-badge-info-line {
+      background-color: #e6f2ff;
+      color: #1677ff;
+      border-color: #91caff;
+  }
+  conf.py：
+  html_static_path = ["static"]
+  html_css_files = ["custom.css"]
+
 
 
 .. _use_reStructuredText:

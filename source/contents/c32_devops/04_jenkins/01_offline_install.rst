@@ -4,7 +4,7 @@ Jenkins离线安装
 
 
 Linux 离线安装 Jenkins
-=====================
+============================
 
 适用环境
 --------
@@ -70,7 +70,7 @@ rpm 方式示例：
     chown -R jenkins:jenkins /opt/jenkins /var/lib/jenkins
 
 创建 systemd 服务
-----------------
+-------------------------
 编辑 /etc/systemd/system/jenkins.service：
 
 .. code-block:: ini

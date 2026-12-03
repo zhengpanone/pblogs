@@ -34,8 +34,10 @@ extensions = [
     'sphinx.ext.napoleon',
     'sphinx.ext.viewcode',
     'sphinx.ext.autosectionlabel',
+    'sphinx_design',
     ]
 
+myst_enable_extensions = ["colon_fence"]
 autosectionlabel_prefix_document = True
 # If true, `todo` and `todoList` produce output, else they produce nothing.
 todo_include_todos = True
