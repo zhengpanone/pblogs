@@ -176,13 +176,13 @@ ImportError: No module named _sqlite3如何解决方法
 
 .. code-block:: shell
 
- find ./ -name _sqlite3.so
+  find ./ -name _sqlite3.so
 
- ./lib/python3.6/sqlite3
+  ./lib/python3.6/sqlite3
 
- ./lib/python3.6/lib-dynload/_sqlite3.cpython-36m-x86_64-linux-gnu.so
+  ./lib/python3.6/lib-dynload/_sqlite3.cpython-36m-x86_64-linux-gnu.so
 
- # 将lib-dynload下的文件复制到缺少动态库的python中就不会报错
+  # 将lib-dynload下的文件复制到缺少动态库的python中就不会报错
 
 
 .. _python_install:
@@ -229,7 +229,6 @@ Pipenv
 
 类似 pip 的 -i （--index-url）选项，你可以使用 --pypi-mirror 临时设置镜像源地址：
 
-
 .. code-block:: shell
     
   pipenv install flask --pypi-mirror https://pypi.doubanio.com/simple 
@@ -239,7 +238,6 @@ Pipenv
 
 .. code-block:: text
     
-
   [[source]]
 
   url = "https://pypi.doubanio.com/simple"

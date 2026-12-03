@@ -70,7 +70,6 @@ pip
 
 >>> pip install --user pkg
 
-
 升级软件包
 ---------------------------
 
@@ -87,9 +86,6 @@ pip
 #. tail -n +3：跳过前两行（表头）。
 #. awk '{print $1}'：从每一行中提取第一个字段，即包的名称。
 #. xargs -n1 pip install -U：对每个包执行 pip install -U 命令来更新。
-
-
-Virtualenv、Virtualenvwrapper、Pyenv、
 
 Virtualenv 
 ============================
@@ -344,6 +340,7 @@ uv
 写入 ``~/.config/uv/config.toml``
 
 .. code-block:: toml
+  :name:  ~/.config/uv/config.toml
 
   [python]
   index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
@@ -362,35 +359,35 @@ uv
 项目级别配置
 >>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-方式1 在项目根目录创建： ``.uv/config.toml``
+方式1: 在项目根目录创建： ``.uv/config.toml``
 
-内容同样可以写：
+  内容同样可以写：
 
-.. code-block:: toml
-  :name: .uv/config.toml
+  .. code-block:: toml
+    :name: .uv/config.toml
 
-  [python]
-  index-url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+    [python]
+    index-url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
 
-这样不会影响其他项目。
+  这样不会影响其他项目。
 
-方式2 在pyproject.toml 中添加：
+方式2: 在pyproject.toml 中添加：
 
-.. code-block:: toml
-  :name: pyproject.toml
+  .. code-block:: toml
+    :name: pyproject.toml
 
-  [[tool.uv.index]]
-  url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
-  default = true
+    [[tool.uv.index]]
+    url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+    default = true
 
-方式3 在uv.toml 中添加：
+方式3: 在uv.toml 中添加：
 
-.. code-block:: toml
-  :name: uv.toml
+  .. code-block:: toml
+    :name: uv.toml
 
-  [[index]]
-  url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
-  default = true
+    [[index]]
+    url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+    default = true
 
 uv.toml是什么
 ::::::::::::::::::

@@ -901,7 +901,10 @@ rst 中就能写：
 
 如果要完全还原浅蓝背景、蓝色文字、圆角胶囊，可以在 static/custom.css 里覆盖：
 
+static/custom.css
+
 .. code-block:: css
+  :name: static/custom.css
 
   .sd-badge {
       border-radius: 999px;
@@ -913,10 +916,14 @@ rst 中就能写：
       color: #1677ff;
       border-color: #91caff;
   }
-  conf.py：
+
+conf.py:
+
+.. code-block:: python
+  :name: conf.py
+
   html_static_path = ["static"]
   html_css_files = ["custom.css"]
-
 
 
 .. _use_reStructuredText:
@@ -924,15 +931,11 @@ rst 中就能写：
 参考文档
 ---------------
 
-`reStructuredText(rst)快速入门语法说明 <https://www.jianshu.com/p/1885d5570b37>`_
-
-`reStructuredText 简介 <https://wklchris.github.io/blog/reStructuredText/Advance.html#id3>`_
-
-`LVGL <https://docs.lvgl.io/master/index.html>`_
-
-`野火sphinx规范 <https://ebf-contribute-guide.readthedocs.io/zh_CN/latest/rest-syntax/base-syntax.html>`_
-
-`Sphinx+reStructuredText：变量的使用 <https://www.jianshu.com/p/21e090355c96>`_
+- `reStructuredText(rst)快速入门语法说明 <https://www.jianshu.com/p/1885d5570b37>`_
+- `reStructuredText 简介 <https://wklchris.github.io/blog/reStructuredText/Advance.html#id3>`_
+- `LVGL <https://docs.lvgl.io/master/index.html>`_
+- `野火sphinx规范 <https://ebf-contribute-guide.readthedocs.io/zh_CN/latest/rest-syntax/base-syntax.html>`_
+- `Sphinx+reStructuredText：变量的使用 <https://www.jianshu.com/p/21e090355c96>`_
 
 
 
