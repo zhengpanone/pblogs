@@ -301,20 +301,20 @@ uv
 .. code-block:: shell
 
   # 脚本安装
-  # macOS 和 Linux
+  # macOS 和 Linux
   curl -LsSf https://astral.sh/uv/install.sh | sh
 
-  # Windows PowerShell
+  # Windows PowerShell
   powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 
   # 包管理器安装
-  # macOS (Homebrew)
+  # macOS (Homebrew)
   brew install uv
 
-  # Windows (Scoop)
+  # Windows (Scoop)
   scoop install uv
 
-  # 通过 pip 安装
+  # 通过 pip 安装
   pip install uv
 
 镜像配置
@@ -392,7 +392,7 @@ uv
 uv.toml是什么
 ::::::::::::::::::
 
-uv.toml是用于 工作区（workspace）​ 配置的，不是单个项目的配置
+uv.toml是用于 工作区（workspace） 配置的，不是单个项目的配置
 
 .. code-block:: bash
 
@@ -407,8 +407,12 @@ uv.toml是用于 工作区（workspace）​ 配置的，不是单个项目的�
   [tool.uv.workspace]
   members = ["project-a", "project-b"]
 
-项目初始化
+
+项目模式
 --------------------------
+
+项目初始化
+>>>>>>>>>>>>>>>>>>>>>>>
 
 .. code-block:: shell
 
@@ -423,16 +427,13 @@ uv.toml是用于 工作区（workspace）​ 配置的，不是单个项目的�
   ├── pyproject.toml
   └── README.md
 
-项目中存在pyproject.toml
-----------------------------------------
+项目中存在pyproject.toml创建虚拟环境
 
 .. code-block:: shell
 
   uv venv
 
-
 pyproject.toml 管理依赖
--------------------------------
 
 .. code-block:: toml
 
@@ -449,7 +450,7 @@ pyproject.toml 管理依赖
   dependencies = []
 
 速查表
---------------
+>>>>>>>>>>>>>>>>>>>>>>>
 
 .. code-block:: shell
 
@@ -465,28 +466,68 @@ pyproject.toml 管理依赖
     uv tree                # 依赖树
     uvx ruff check .       # 临时跑工具
 
-依赖管理安装依赖
--------------------------------
+管理依赖
+>>>>>>>>>>>>>>>>>>>>>>>
 
 .. code-block:: shell
   
-  # 安装项目依赖（从 pyproject.toml）
+  # 安装项目依赖（从 pyproject.toml）
   uv pip install -e .
 
-  # 安装开发依赖
+  # 安装开发依赖
   uv pip install -e ".[dev]"
 
-  # 安装所有可选依赖
+  # 安装所有可选依赖
   uv pip install -e ".[dev,docs,web]"
 
-  # 生成锁定文件
+  # 生成锁定文件
   uv pip freeze > requirements.lock
 
-  # 同步依赖（确保环境与 requirements.txt 完全一致）
+  # 同步依赖（确保环境与 requirements.txt 完全一致）
   uv pip sync requirements.txt
 
-  # 安装依赖
-  uv add request
+  # 添加运行时依赖
+  uv add requests
+
+  # 添加指定版本
+  uv add "requests>=2.31.0"
+
+  # 添加开发依赖（pytest、ruff 等）
+  uv add --dev pytest ruff
+
+  # 从 requirements.txt 批量导入
+  uv add -r requirements.txt
+
+  # 移除依赖
+  uv remove requests`
+
+  uv tree                   # 看依赖树
+  uv remove requests        # 删依赖
+  uv lock                   # 只更新锁文件不装包
+
+运行代码（免激活虚拟环境）
+>>>>>>>>>>>>>>>>>>>>>>>
+
+``uv run`` 是日常最常用的命令。它在执行前会自动校验锁文件与环境的一致性，确保依赖处于锁定版本：
+
+.. code-block:: shell
+
+  uv run main.py
+  uv run pytest
+  uv run python -c "print('hello')"
+
+锁文件与同步
+>>>>>>>>>>>>>>>>>>>>>>>
+
+``uv.lock`` 是跨平台的精确锁文件，必须提交到版本控制，以确保任何机器上都能复现完全一致的环境。
+
+.. code-block:: shell
+
+  # 手动同步环境（通常在 CI 或拉取代码后使用）
+  uv sync
+
+  # 严格按锁文件安装，若不一致则报错（适合生产部署）
+  uv sync --locked
 
   uv sync                   # 按 pyproject.toml + uv.lock 装环境
   uv sync --frozen          # CI 用：严格按 lock，不偷偷改 lock
@@ -494,14 +535,129 @@ pyproject.toml 管理依赖
   uv sync --upgrade         # 升级全部依赖
   uv sync --upgrade-package fastapi
 
-  uv tree                   # 看依赖树
-  uv remove requests        # 删依赖
-  uv lock                   # 只更新锁文件不装包
+构建与发布
+>>>>>>>>>>>>>>>>>>>>>>>
+
+.. code-block:: shell
+
+  uv build                    # 构建 sdist 和 wheel 到 dist/
+  uv publish                  # 发布到 PyPI（需配置凭据）
+
+脚本模式：单文件依赖管理
+-----------------------------
+
+uv 支持 PEP 723 内联元数据，让单个 .py 文件自带依赖声明，无需项目结构。
+
+为脚本添加依赖
+>>>>>>>>>>>>>>>>>>>>>>>
+
+.. code-block:: shell
+
+  uv add --script cities.py pandas
+
+这会在``cities.py``顶部插入一段 TOML 注释：
+
+.. code-block:: python
+
+  # /// script
+  # requires-python = ">=3.9"
+  # dependencies = [
+  #     "pandas>=2.3.3",
+  # ]
+  # ///
+  import pandas
+  # ...
+
+直接运行
+>>>>>>>>>>>>>>>>>>>>
+
+.. code-block:: shell
+
+  uv run cities.py
+
+uv 会自动创建临时环境，安装声明的依赖并执行脚本。这对于分享工具脚本、数据小任务非常方便。
+
+工具管理：替代 pipx
+--------------------------
+
+uv 可以隔离运行或安装命令行工具，不污染全局环境。
+
+临时运行（一次性）
+>>>>>>>>>>>>>>>>>>>>>>>
+
+.. code-block:: shell
+
+  uvx ruff check .
+  uvx black --check .
+``uvx`` 是 ``uv tool run`` 的别名，工具在临时环境中运行后即清理。
+
+永久安装
+>>>>>>>>>>>>>>>>>>>>
+
+.. code-block:: shell
+
+  uv tool install ruff
+  uv tool list
+  uv tool uninstall ruff
 
 
+Python 版本管理：替代 pyenvuv 
+---------------------------------
 
+可以自行下载和管理 Python 解释器，无需系统预装。
 
+.. code-block:: shell
 
+  # 安装指定版本
+  uv python install 3.12
 
+  # 查看可用与已安装版本
+  uv python list
 
+  # 为当前项目锁定 Python 版本（写入 .python-version）
+  uv python pin 3.12
+
+  
+当项目目录存在 ``.python-version`` 时，uv 会自动使用对应版本创建环境。
+
+pip 兼容接口：平滑迁移
+---------------------------------
+
+如果你有大量基于 ``pip`` 的现有工作流，可以使用 ``uv pip`` 子命令获得速度提升，而无需立即切换到项目模式。
+
+.. code-block:: shell
+
+  # 创建虚拟环境（替代 python -m venv / virtualenv）
+  uv venv
+
+  # 安装包（替代 pip install）
+  uv pip install requests
+
+  # 从 requirements.txt 安装
+  uv pip install -r requirements.txt
+
+  # 导出依赖
+  uv pip freeze > requirements.txt
+
+  # 编译锁定（替代 pip-compile）
+  uv pip compile requirements.in -o requirements.txt
+
+  # 精确同步（替代 pip-sync）
+  uv pip sync requirements.txt
+
+注意： ``uv pip`` 接口与原生 pip 并非 100% 等价，在复杂索引认证、构建隔离等场景下可能存在差异。建议新项目直接使用项目模式，旧项目逐步迁移。
+
+进阶配置
+---------------------
+
+缓存管理
+>>>>>>>>>>>>>>>>
+
+uv 使用全局缓存来加速重复安装。缓存位置可通过环境变量 ``UV_CACHE_DIR`` 自定义（适合磁盘空间受限的服务器环境）。
+
+.. code-block:: shell
+    
+  uv cache dir       # 查看缓存路径
+  uv cache clean     # 清空缓存
+  uv cache prune     # 清理过期条目
 
